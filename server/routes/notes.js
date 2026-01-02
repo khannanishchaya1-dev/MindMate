@@ -64,11 +64,14 @@ router.get("/search", protect, async (req, res) => {
 //UPDATE NOTE
 router.put("/:id", protect, async (req, res) => {
   try {
+    const {text,content}=req.body
+    const summary = summarizeText(req.body.content);
     const note = await Note.findOneAndUpdate(
       { _id: req.params.id, user: req.user._id },
-      req.body,
+      {text,content,summary},
       { new: true }
     );
+
 
     if (!note)
       return res.status(404).json({ message: "Note not found" });
